@@ -1,7 +1,7 @@
 # ACE.Mod.Seen
 
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)
-![Version](https://img.shields.io/badge/version-1.0.0-2E7D32)
+![Version](https://img.shields.io/badge/version-1.0.1-2E7D32)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 
 /seen mod for [ACEmulator (ACE)](https://github.com/ACEmulator/ACE) servers.
@@ -56,8 +56,8 @@ The first rule that applies decides:
 
 | Order | Rule | Setting |
 |---|---|---|
-| 1 | Staff characters can never be checked, by anyone | Always |
-| 2 | Admins can check any other character, with no cooldown | `BypassAccessLevel` |
+| 1 | Admins can check anyone, including staff, with no cooldown | `BypassAccessLevel` |
+| 2 | Staff characters cannot be checked by anyone else | Always |
 | 3 | Players can check characters on their own account | `CheckOwnCharacters` |
 | 4 | A monarch can check anyone in the allegiance | `MonarchCanCheckAllegiance` |
 | 5 | An allegiance officer can check anyone in the allegiance | `OfficersCanCheckAllegiance` |
@@ -124,7 +124,7 @@ No extra database is needed. The mod stores two numbers on each character: `Prop
 | 3 | Check a PK from an unrelated character | Refused |
 | 4 | Kill that PK, check within its protection time | Refused |
 | 5 | Check from its monarch, an officer and a member | Allowed |
-| 6 | Check a staff character, also as admin | Refused |
+| 6 | Check a staff character as a player, then as an admin | Refused for the player, allowed for the admin |
 | 7 | Use `/seen` twice quickly | Cooldown message |
 | 8 | Set `pk_server` true and check a non-PK stranger | Refused |
 | 9 | Close a game client without logging out | Time is recorded |
