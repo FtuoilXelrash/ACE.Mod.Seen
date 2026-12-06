@@ -24,6 +24,7 @@ public class Settings
     public bool PlayersCanCheckNonPlayerKillers { get; set; } = true;
     public double RecentPlayerKillerSeconds { get; set; } = 1800;
     public double StampSeconds { get; set; } = 60;
+    public bool RepairStaleLogoffs { get; set; } = true;
 
     public static Settings Load(string path)
     {
