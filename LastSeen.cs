@@ -15,6 +15,19 @@ public static class LastSeen
         return (Latest(newest, logoff), false);
     }
 
+    public static double? ResolveLogoff(double? login, double? logoff, double? stamp, double now)
+    {
+        if (login == null || login <= 0)
+            return null;
+
+        if (logoff != null && logoff >= login)
+            return null;
+
+        var repaired = Math.Max(login.Value, stamp ?? 0);
+
+        return Math.Min(repaired, now);
+    }
+
     public static string Describe(double seconds)
     {
         var time = TimeSpan.FromSeconds(Math.Max(0, seconds));
