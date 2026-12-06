@@ -97,6 +97,7 @@ The last rule keeps recently killed characters hidden, including PKLite characte
 | `PlayersCanCheckNonPlayerKillers` | true | Anyone can check non player killers |
 | `RecentPlayerKillerSeconds` | 1800 | How long a former player killer stays hidden. 0 turns this off |
 | `StampSeconds` | 60 | How often an online character's last seen time is updated |
+| `RepairStaleLogoffs` | true | At server start, set the logout time of characters left online by a crash or hard stop |
 
 ## Commands
 
@@ -112,6 +113,8 @@ The last rule keeps recently killed characters hidden, including PKLite characte
 ACE records when each character logs in and out. A game client that crashes is logged out by the server, so its time is recorded.
 
 If the server itself stops without logging players out, no logout is recorded. The mod saves a time on each online character, which ACE stores with its regular character save, about every 5 minutes. After a server crash the reply is therefore approximate.
+
+When the server starts, the mod finds every character whose login is newer than its logout. Nobody can be online at that point, so these were left online by a crash or hard stop. The mod sets their logout time to the newer of the login and the last saved time, and the log shows how many were fixed. This also corrects other tools that treat a login newer than the logout as online. Until the next start, a character that was online when the server stopped still looks online to those tools.
 
 No extra database is needed. The mod stores two numbers on each character: `PropertyFloat` 9920 (last seen) and 9921 (player killer protection).
 
@@ -129,3 +132,4 @@ No extra database is needed. The mod stores two numbers on each character: `Prop
 | 8 | Set `pk_server` true and check a non-PK stranger | Refused |
 | 9 | Close a game client without logging out | Time is recorded |
 | 10 | Stop the server process with a character online, restart and check | Approximate time |
+| 11 | After test 10, look at the start log | The log says one character was fixed, and tools that read login and logout no longer show it online |
