@@ -2,7 +2,7 @@
   "Name": "Seen",
   "Author": "",
   "Description": "Shows when a character was last seen, with rules on who may check whom",
-  "Version": "1.0.1",
+  "Version": "1.0.2",
   "Enabled": true,
   "HotReload": true,
   "RegisterCommands": true
